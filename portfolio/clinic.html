@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Lotus Dental Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, premium neighbourhood clinic website
+   IDEA the blue lotus of the Nile: clean petals, still water, a clinic that feels unhurried
+   PICTURE an illustrated lotus rising from rippled water in the hero; the booking flow is the working centrepiece
+   COLOUR pure white, lotus blue #2b3a9b, petal lilac #b9a6e8, papyrus green #3f7a4a, sun gold #e3a72f
+   TYPE Readex Pro for Arabic and Latin, heavy display, light body
+   LAYOUT laptop: title and actions at start, lotus scene at end, booking strip overlapping the band; phone: title, scene, strip stacked */
+:root{color-scheme:light;--bg:#fff;--ink:#141a3a;--mute:#5b618a;--blue:#2b3a9b;--blue2:#1e2a78;--petal:#b9a6e8;--tint:#eef0fb;--green:#3f7a4a;--gold:#e3a72f;--line:#dfe2f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,6vw,96px)}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.lead{font-size:17px;color:var(--mute);max-width:56ch}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--blue)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:13px 24px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1b1404}
+.btn-gold:hover{background:#efb848}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue2)}
+.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:56px 120px}
+.hero h1{font-size:clamp(36px,5vw,62px)}
+.hero p{color:#d9dcf6;font-size:18px;margin-top:18px;max-width:34ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.scene{position:relative;aspect-ratio:6/5}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.rate{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.rate b{display:block;font-size:26px;font-weight:600}
+.rate span{font-size:14px;color:#c4c9f0}
+/* booking strip */
+.strip{position:relative;z-index:2;margin-top:-72px}
+.strip-in{background:#fff;border-radius:22px;box-shadow:0 18px 50px -20px rgba(20,26,58,.35);border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
+.fact{padding:22px 24px;border-inline-end:1px solid var(--line)}
+.fact:last-child{border:0}
+.fact small{display:block;color:var(--mute);font-size:13px}
+.fact b{font-weight:500;font-size:16px}
+/* services */
+.svc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .ic{width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;color:var(--blue)}
+.row .ic svg{width:24px;height:24px}
+.row p{font-size:14px;color:var(--mute)}
+.price{font-weight:500;white-space:nowrap;color:var(--blue)}
+.price small{color:var(--mute);font-weight:300;font-size:13px;display:block;text-align:end}
+/* booking */
+.book{background:var(--tint)}
+.book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:center;color:var(--mute)}
+.steps li span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--petal);font-weight:500;flex:none}
+.steps li.on{color:var(--ink);font-weight:500}
+.steps li.on span{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps li.done span{background:var(--green);border-color:var(--green);color:#fff}
+.panel{background:#fff;border-radius:24px;padding:28px;border:1px solid var(--line);min-height:430px}
+.lbl{font-weight:500;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;cursor:pointer;text-align:start;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--petal)}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.chip small{display:block;font-size:13px;opacity:.75}
+.day{min-width:76px;text-align:center}
+.day b{display:block;font-size:20px;font-weight:600}
+.sect+.sect{margin-top:26px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field input{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input[aria-invalid=true]{border-color:#c4372f}
+.err{color:#c4372f;font-size:13px;min-height:20px;margin-top:4px}
+.sum{background:var(--tint);border-radius:16px;padding:16px 18px;margin-top:22px;display:grid;gap:4px;font-size:15px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:12px 0}
+.ok{text-align:center;padding:24px 8px}
+.ok .tick{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.ref{display:inline-block;margin-top:14px;font-weight:600;font-size:20px;background:var(--tint);padding:8px 18px;border-radius:12px;letter-spacing:.04em}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.doc{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.doc .ph{aspect-ratio:4/3;background:var(--tint)}
+.doc .ph svg{width:100%;height:100%;display:block}
+.doc .tx{padding:20px 22px}
+.doc .tx p{color:var(--mute);font-size:14px;margin-top:4px}
+.doc .tag{display:inline-block;margin-top:12px;font-size:13px;background:var(--tint);color:var(--blue);padding:4px 12px;border-radius:99px}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.hours{width:100%;border-collapse:collapse;margin-top:20px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:end;white-space:nowrap;font-weight:500}
+.hours tr.off td:last-child{color:var(--mute);font-weight:300}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+/* cta + footer */
+.cta{background:var(--blue);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta p{color:#d9dcf6;margin-top:8px}
+footer{background:var(--blue2);color:#c4c9f0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-block:44px}
+footer b{color:#fff;font-weight:500;display:block;margin-bottom:8px}
+.note{border-top:1px solid rgba(255,255,255,.12);padding-block:16px;font-size:13px}
+.wa{position:fixed;inset-inline-end:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4)}
+.wa svg{width:30px;height:30px}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.bloom{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.bloom{animation:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.links{display:none}.lang{margin-inline-start:auto}.hero .wrap{grid-template-columns:1fr;padding-block:40px 110px}.scene{max-width:520px;width:100%;margin-inline:auto}.strip-in{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-inline-end:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}.svc-head,.book-grid,.visit{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nav .btn{display:none}.docs{grid-template-columns:1fr}.form{grid-template-columns:1fr}.panel{padding:20px}footer .wrap{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.steps li{flex-direction:column;font-size:12px;text-align:center;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2b3a9b"/><path d="M20 9c4 5 4 12 0 18-4-6-4-13 0-18z" fill="#b9a6e8"/><path d="M20 27c-6-1-10-6-11-12 5 1 9 5 11 12zM20 27c6-1 10-6 11-12-5 1-9 5-11 12z" fill="#fff"/><path d="M10 30h20" stroke="#e3a72f" stroke-width="2" stroke-linecap="round"/></svg><span data-ar="استوديو لوتس للأسنان">Lotus Dental Studio</span></a>
+  <nav class="links"><a href="#services" data-ar="الخدمات والأسعار">Services &amp; prices</a><a href="#book" data-ar="احجز">Book</a><a href="#doctors" data-ar="الأطباء">Doctors</a><a href="#visit" data-ar="الزيارة">Visit</a></nav>
+  <button class="lang" id="lang" type="button">English</button>
+  <a class="btn btn-blue" href="#book" data-ar="احجز موعد">Book a visit</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 data-ar="ابتسامة هادئة،<br>من أول زيارة">A calm smile,<br>from the first visit</h1>
+    <p data-ar="عيادة أسنان عائلية في المعادي. احجز أونلاين في أقل من دقيقة، وأسعار واضحة قبل ما تدخل.">A family dental clinic in Maadi. Book online in under a minute, with clear prices before you walk in.</p>
+    <div class="acts"><a class="btn btn-gold" href="#book" data-ar="احجز موعدك الآن">Book your visit</a><a class="btn btn-ghost" href="#services" data-ar="شوف الأسعار">See prices</a></div>
+    <div class="rate"><div><b>4.9</b><span data-ar="تقييم جوجل · 1,240 تقييم">Google rating, 1,240 reviews</span></div><div><b>12</b><span data-ar="سنة خبرة">years in Maadi</span></div><div><b>6</b><span data-ar="أطباء متخصصين">specialists</span></div></div>
+  </div>
+  <div class="scene bloom" aria-hidden="true"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet" id="lotus"></svg></div>
+</div></section>
+
+<div class="wrap strip"><div class="strip-in">
+  <div class="fact"><small data-ar="مفتوح اليوم">Open today</small><b id="today">12:00 – 22:00</b></div>
+  <div class="fact"><small data-ar="العنوان">Address</small><b data-ar="شارع 9، المعادي">Road 9, Maadi</b></div>
+  <div class="fact"><small data-ar="التأمين">Insurance</small><b data-ar="معظم شركات التأمين">Most insurers accepted</b></div>
+  <div class="fact"><small data-ar="اتصل">Call</small><b dir="ltr">0100 555 0142</b></div>
+</div></div>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="svc-head"><h2 data-ar="خدمات وأسعار واضحة">Treatments with clear prices</h2><p class="lead" data-ar="السعر النهائي بيتحدد بعد الكشف، لكن دي الأسعار المبدئية عشان تكون فاهم من الأول.">Your final price is set after the check-up, but these starting prices tell you where you stand from day one.</p></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band book" id="book"><div class="wrap book-grid">
+  <div>
+    <h2 data-ar="احجز في أقل من دقيقة">Book in under a minute</h2>
+    <p class="lead" style="margin-top:14px" data-ar="اختار الخدمة واليوم والمعاد. العيادة بتأكد الحجز معاك على واتساب.">Pick a treatment, a day and a time. The clinic confirms with you on WhatsApp.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="doctors"><div class="wrap">
+  <h2 data-ar="الفريق">The team</h2>
+  <div class="docs" id="docs"></div>
+</div></section>
+
+<section class="band" id="visit" style="padding-top:0"><div class="wrap visit">
+  <div>
+    <h2 data-ar="مواعيد العمل">Opening hours</h2>
+    <table class="hours" id="hours"></table>
+    <p style="margin-top:18px;color:var(--mute)" data-ar="شارع 9، المعادي، القاهرة · جراج متاح أمام العيادة">Road 9, Maadi, Cairo. Parking in front of the clinic.</p>
+  </div>
+  <div>
+    <h2 data-ar="أسئلة شائعة">Common questions</h2>
+    <div style="margin-top:12px">
+      <details><summary data-ar="هل الكشف مؤلم؟">Will the check-up hurt?</summary><p data-ar="لا. الكشف والتنضيف بدون ألم تقريبًا، وبنستخدم بنج موضعي لأي علاج.">No. Check-ups and cleaning are close to painless, and we use local anaesthetic for any treatment.</p></details>
+      <details><summary data-ar="ممكن أقسّط تكلفة الزرعات؟">Can I pay for implants in instalments?</summary><p data-ar="أيوه، تقسيط حتى 12 شهر بدون فوائد مع أغلب البنوك.">Yes, up to 12 months interest-free with most banks.</p></details>
+      <details><summary data-ar="بتستقبلوا أطفال؟">Do you see children?</summary><p data-ar="أيوه، عندنا طبيبة أطفال وغرفة مخصوصة للأطفال من سن 3 سنين.">Yes. We have a paediatric dentist and a kids' room for ages 3 and up.</p></details>
+      <details><summary data-ar="أقدر ألغي أو أغير المعاد؟">Can I cancel or move my visit?</summary><p data-ar="طبعًا، بلغنا على واتساب قبلها بـ 6 ساعات.">Of course. Message us on WhatsApp at least 6 hours before.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <div><h2 data-ar="جاهز لابتسامة أهدى؟">Ready for a calmer smile?</h2><p data-ar="أول كشف بـ 600 ج.م ويشمل أشعة بانوراما.">First check-up EGP 600, panoramic X-ray included.</p></div>
+  <a class="btn btn-gold" href="#book" data-ar="احجز موعدك">Book your visit</a>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b data-ar="استوديو لوتس للأسنان">Lotus Dental Studio</b><span data-ar="عيادة أسنان عائلية في المعادي منذ 2014.">A family dental clinic in Maadi since 2014.</span></div>
+    <div><b data-ar="تواصل">Contact</b><span dir="ltr">0100 555 0142</span><br>hello@lotus-dental.example</div>
+    <div><b data-ar="العنوان">Address</b><span data-ar="شارع 9، المعادي، القاهرة">Road 9, Maadi, Cairo</span></div>
+  </div>
+  <div class="wrap note" data-ar="نموذج تجريبي لعيادة غير حقيقية، معمول لعرض شكل الموقع وطريقة الحجز.">Sample site for a fictional clinic, made to show the design and booking flow.</div>
+</footer>
+<a class="wa" href="#book" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let lang='ar';
+try{lang=localStorage.getItem('lotus-lang')||'ar'}catch(e){}
+const L=(en,ar)=>lang==='ar'?ar:en;
+const ic={
+  tooth:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5s1.5-4 3-6c.5-.7 1-.7 1.5 0 1.5 2 1.5 6 3 6s2-3.5 2.5-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  fill:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  root:'<path d="M8 3h8l-1 8-1.5 10h-3L9 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  implant:'<path d="M8 3h8v5H8zM10 8h4v3h-4zM9 11h6M9.5 14h5M10 17h4M11 20h2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  align:'<path d="M4 9c2-3 14-3 16 0-1 6-3 10-8 10S5 15 4 9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11v3M12 11v4M16 11v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+};
+const S=[
+ {id:'chk',ic:'tooth',en:'Check-up & cleaning',ar:'كشف وتنضيف',den:'Exam, scaling and panoramic X-ray',dar:'كشف وتنضيف جير وأشعة بانوراما',p:600,min:45},
+ {id:'wht',ic:'spark',en:'Teeth whitening',ar:'تبييض الأسنان',den:'In-clinic laser session',dar:'جلسة ليزر في العيادة',p:3500,min:60},
+ {id:'fil',ic:'fill',en:'Tooth-coloured filling',ar:'حشو تجميلي',den:'Composite, per tooth',dar:'حشو كومبوزيت للسنة',p:900,min:30},
+ {id:'rct',ic:'root',en:'Root canal',ar:'علاج عصب',den:'Single visit with rotary tools',dar:'في جلسة واحدة بالأجهزة الحديثة',p:2800,min:90},
+ {id:'imp',ic:'implant',en:'Dental implant',ar:'زراعة أسنان',den:'Implant and crown, from',dar:'زرعة وتركيبة، يبدأ من',p:18000,min:60,from:1},
+ {id:'aln',ic:'align',en:'Clear aligners',ar:'تقويم شفاف',den:'Full treatment plan, from',dar:'خطة علاج كاملة، يبدأ من',p:45000,min:45,from:1}
+];
+const D=[
+ {en:'Dr. Mariam Fawzy',ar:'د. مريم فوزي',ren:'Orthodontics & aligners',rar:'تقويم الأسنان',ten:'Sat, Mon, Wed',tar:'السبت، الاثنين، الأربعاء',c:'#b9a6e8',h:'#3a2b1f'},
+ {en:'Dr. Karim Adel',ar:'د. كريم عادل',ren:'Implants & oral surgery',rar:'زراعة وجراحة الفم',ten:'Sun, Tue, Thu',tar:'الأحد، الثلاثاء، الخميس',c:'#e3a72f',h:'#1d1a2a'},
+ {en:'Dr. Nour Hassan',ar:'د. نور حسن',ren:'Children’s dentistry',rar:'أسنان الأطفال',ten:'Daily, 4 to 10 pm',tar:'يوميًا من 4 إلى 10 م',c:'#7fb08a',h:'#4a2e22'}
+];
+const egp=n=>L('EGP '+n.toLocaleString('en'),n.toLocaleString('en')+' ج.م');
+const st={step:0,svc:null,day:null,time:null,name:'',phone:'',ref:''};
+
+/* lotus scene */
+function lotus(){
+  let s='<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4bb5"/><stop offset="1" stop-color="#2b3a9b"/></linearGradient><linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9cff7"/></linearGradient><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b9f2"/><stop offset="1" stop-color="#8f7ad6"/></linearGradient><linearGradient id="fx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fade"><rect width="600" height="500" fill="url(#fx)"/></mask></defs>';
+  s+='<circle cx="430" cy="140" r="86" fill="#e3a72f"/><circle cx="430" cy="140" r="86" fill="#f3c766" opacity=".5" transform="translate(-10 -10) scale(.95)" style="transform-origin:430px 140px"/>';
+  for(let i=0;i<5;i++){const x=70+i*30,h=120+((i*37)%60);s+=`<path d="M${x} 385 C ${x-6} ${385-h/2} ${x+10} ${385-h} ${x+4} ${355-h}" stroke="#3f7a4a" stroke-width="4" fill="none"/><path d="M${x+4} ${355-h} l-22 -30 M${x+4} ${355-h} l0 -38 M${x+4} ${355-h} l22 -30 M${x+4} ${355-h} l-12 -36 M${x+4} ${355-h} l12 -36" stroke="#5c9a66" stroke-width="3" stroke-linecap="round"/>`}
+  s+='<g mask="url(#fade)"><path d="M0 372 Q300 344 600 372 V500 H0z" fill="url(#w)"/>';
+  for(let i=0;i<6;i++){const y=380+i*20;s+=`<path d="M${20+i*15} ${y} q 40 -8 80 0 t 80 0" stroke="#fff" stroke-opacity="${.25-i*.03}" stroke-width="2" fill="none"/><path d="M${330-i*10} ${y+6} q 40 -8 80 0 t 80 0" stroke="#fff" stroke-opacity="${.2-i*.025}" stroke-width="2" fill="none"/>`}
+  s+='</g><ellipse cx="190" cy="392" rx="120" ry="20" fill="#3f7a4a"/><path d="M190 392 L310 392 A120 20 0 0 1 250 408z" fill="#2b3a9b" opacity=".4"/>';
+  s+='<ellipse cx="480" cy="430" rx="80" ry="13" fill="#4d8a57"/>';
+  const cx=330,cy=360;
+  const pet=(a,len,w,fill)=>`<path d="M${cx} ${cy} C ${cx-w} ${cy-len*.45} ${cx-w*.5} ${cy-len*.9} ${cx} ${cy-len} C ${cx+w*.5} ${cy-len*.9} ${cx+w} ${cy-len*.45} ${cx} ${cy}z" fill="${fill}" transform="rotate(${a} ${cx} ${cy})"/>`;
+  [-62,62,-44,44].forEach((a,i)=>s+=pet(a,150-i*4,46,'url(#pb)'));
+  [-24,24].forEach(a=>s+=pet(a,190,52,'url(#pt)'));
+  s+=pet(0,215,56,'#fff');
+  s+=`<path d="M${cx} ${cy-215} C ${cx+28} ${cy-190} ${cx+28} ${cy-100} ${cx} ${cy}" fill="#ece6fb"/>`;
+  s+=`<ellipse cx="${cx}" cy="${cy+4}" rx="70" ry="12" fill="#1e2a78" opacity=".35"/>`;
+  return s;
+}
+$('#lotus').innerHTML=lotus();
+
+function portrait(d,i){
+  const sk=['#c98f6b','#a5704f','#d9a27e'][i];
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><rect width="400" height="300" fill="${d.c}" opacity=".35"/><circle cx="320" cy="70" r="60" fill="${d.c}" opacity=".6"/><path d="M90 300c10-70 50-100 110-100s100 30 110 100z" fill="#fff"/><path d="M175 205l25 40 25-40" fill="#2b3a9b"/><rect x="182" y="160" width="36" height="50" rx="14" fill="${sk}"/><ellipse cx="200" cy="130" rx="52" ry="60" fill="${sk}"/><path d="M146 125c0-45 25-68 56-68s54 22 54 64c-10-22-30-34-56-34-24 0-44 14-54 38z" fill="${d.h}"/>${i===0?`<path d="M146 120c-8 40-4 80 10 100l10-60z M256 120c8 40 4 80-10 100l-10-60z" fill="${d.h}"/>`:''}<path d="M228 250c20 0 30-10 30-26" stroke="#5b618a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="258" cy="222" r="8" fill="#5b618a"/></svg>`;
+}
+
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=lang==='ar'?el.dataset.ar:el.dataset.en});
+  $('#lang').textContent=lang==='ar'?'English':'عربي';
+  $('#svc').innerHTML=S.map(s=>`<div class="row"><span class="ic"><svg viewBox="0 0 24 24">${ic[s.ic]}</svg></span><div><h3>${L(s.en,s.ar)}</h3><p>${L(s.den,s.dar)}</p></div><div class="price">${egp(s.p)}<small>${s.min} ${L('min','دقيقة')}</small></div></div>`).join('');
+  $('#docs').innerHTML=D.map((d,i)=>`<article class="doc"><div class="ph">${portrait(d,i)}</div><div class="tx"><h3>${L(d.en,d.ar)}</h3><p>${L(d.ren,d.rar)}</p><span class="tag">${L(d.ten,d.tar)}</span></div></article>`).join('');
+  const days=[['Saturday','السبت'],['Sunday','الأحد'],['Monday','الاثنين'],['Tuesday','الثلاثاء'],['Wednesday','الأربعاء'],['Thursday','الخميس'],['Friday','الجمعة']];
+  $('#hours').innerHTML=days.map((d,i)=>`<tr class="${i===6?'off':''}"><td>${L(d[0],d[1])}</td><td dir="ltr">${i===6?L('Closed','مغلق'):'12:00 – 22:00'}</td></tr>`).join('');
+  if(new Date().getDay()===5)$('#today').textContent=L('Closed today','مغلق اليوم');
+  steps();panel();
+}
+const dayList=()=>{const out=[];const d=new Date();d.setHours(0,0,0,0);while(out.length<8){d.setDate(d.getDate()+1);if(d.getDay()!==5)out.push(new Date(d))}return out};
+const fmtDay=(d,o)=>d.toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',o);
+function slots(d){
+  const out=[];let seed=d.getDate()*97+d.getMonth()*31;
+  for(let m=12*60;m<=21*60+30;m+=30){seed=seed*16807%2147483647;const hh=Math.floor(m/60),mm=m%60;out.push({t:`${hh}:${mm?'30':'00'}`,lbl:`${((hh+11)%12)+1}:${mm?'30':'00'} ${hh<12?L('am','ص'):L('pm','م')}`,busy:seed%10<3})}
+  return out;
+}
+function steps(){
+  const names=[['Treatment','الخدمة'],['Day & time','اليوم والمعاد'],['Your details','بياناتك'],['Confirmed','تأكيد']];
+  $('#steps').innerHTML=names.map((n,i)=>`<li class="${i===st.step?'on':i<st.step?'done':''}"><span>${i<st.step?'✓':i+1}</span>${L(n[0],n[1])}</li>`).join('');
+}
+function panel(){
+  const p=$('#panel');const svc=S.find(s=>s.id===st.svc);
+  if(st.step===0){
+    p.innerHTML=`<span class="lbl">${L('What do you need?','محتاج إيه؟')}</span><div class="chips">${S.map(s=>`<button class="chip" type="button" data-svc="${s.id}" aria-pressed="${st.svc===s.id}">${L(s.en,s.ar)}<small>${s.from?L('from ','من '):''}${egp(s.p)}</small></button>`).join('')}</div><div class="nav-row"><span></span><button class="btn btn-blue" id="next" type="button" ${st.svc?'':'disabled style="opacity:.4"'}>${L('Choose a time','اختار المعاد')}</button></div>`;
+  }else if(st.step===1){
+    const days=dayList();
+    p.innerHTML=`<div class="sect"><span class="lbl">${L('Day','اليوم')}</span><div class="chips">${days.map(d=>{const k=d.toDateString();return `<button class="chip day" type="button" data-day="${k}" aria-pressed="${st.day===k}"><small>${fmtDay(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmtDay(d,{month:'short'})}</small></button>`}).join('')}</div></div>${st.day?`<div class="sect"><span class="lbl">${L('Time','المعاد')}</span><div class="chips">${slots(new Date(st.day)).map(s=>`<button class="chip" type="button" data-time="${s.t}" ${s.busy?'disabled':''} aria-pressed="${st.time===s.t}" dir="ltr">${s.lbl}</button>`).join('')}</div></div>`:''}<div class="nav-row"><button class="back" id="back" type="button">${L('Back','رجوع')}</button><button class="btn btn-blue" id="next" type="button" ${st.time?'':'disabled style="opacity:.4"'}>${L('Continue','التالي')}</button></div>`;
+  }else if(st.step===2){
+    p.innerHTML=`<form id="f" novalidate><div class="form"><div class="field"><label for="nm">${L('Full name','الاسم')}</label><input id="nm" autocomplete="name" value="${st.name.replace(/"/g,'&quot;')}"><div class="err" id="e1"></div></div><div class="field"><label for="ph">${L('Mobile (WhatsApp)','موبايل (واتساب)')}</label><input id="ph" inputmode="tel" dir="ltr" placeholder="01XXXXXXXXX" value="${st.phone}"><div class="err" id="e2"></div></div></div><div class="sum"><b>${L(svc.en,svc.ar)}</b><span>${fmtDay(new Date(st.day),{weekday:'long',day:'numeric',month:'long'})}, <span dir="ltr">${slots(new Date(st.day)).find(s=>s.t===st.time).lbl}</span></span><span>${svc.from?L('From ','يبدأ من '):''}${egp(svc.p)} · ${svc.min} ${L('min','دقيقة')}</span></div><div class="nav-row"><button class="back" id="back" type="button">${L('Back','رجوع')}</button><button class="btn btn-gold" type="submit">${L('Confirm booking','تأكيد الحجز')}</button></div></form>`;
+  }else{
+    p.innerHTML=`<div class="ok"><div class="tick"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 style="font-size:24px">${L('You’re booked, ','تم الحجز يا ')}${st.name.split(' ')[0].replace(/[<>&"]/g,'')}</h3><p style="color:var(--mute);margin-top:8px">${L(svc.en,svc.ar)} · ${fmtDay(new Date(st.day),{weekday:'long',day:'numeric',month:'long'})}, <span dir="ltr">${slots(new Date(st.day)).find(s=>s.t===st.time).lbl}</span></p><span class="ref">${st.ref}</span><p style="color:var(--mute);margin-top:18px;font-size:14px">${L('Sample booking. On a live site the clinic sees this instantly and confirms with you on WhatsApp.','حجز تجريبي. في الموقع الحقيقي العيادة بتشوف الحجز فورًا وبتأكده معاك على واتساب.')}</p><div class="nav-row" style="justify-content:center"><button class="btn btn-blue" id="again" type="button">${L('Book another visit','احجز موعد تاني')}</button></div></div>`;
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lotus-lang',lang)}catch(_){}render();return}
+  if(b.dataset.svc){st.svc=b.dataset.svc;panel();return}
+  if(b.dataset.day){st.day=b.dataset.day;st.time=null;panel();return}
+  if(b.dataset.time){st.time=b.dataset.time;panel();return}
+  if(b.id==='next'&&!b.disabled){st.step++;steps();panel()}
+  if(b.id==='back'){if(st.step===2){st.name=$('#nm').value;st.phone=$('#ph').value}st.step--;steps();panel()}
+  if(b.id==='again'){Object.assign(st,{step:0,svc:null,day:null,time:null});steps();panel()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('#nm'),ph=$('#ph');st.name=nm.value.trim();st.phone=ph.value.replace(/\s/g,'');
+  const okN=st.name.length>=3,okP=/^01[0125]\d{8}$/.test(st.phone);
+  nm.setAttribute('aria-invalid',!okN);ph.setAttribute('aria-invalid',!okP);
+  $('#e1').textContent=okN?'':L('Enter your name as it appears on your ID.','اكتب اسمك.');
+  $('#e2').textContent=okP?'':L('Enter an 11-digit Egyptian mobile, e.g. 01005550142.','اكتب رقم موبايل مصري 11 رقم، مثال 01005550142');
+  if(!okN||!okP)return;
+  st.ref='LT-'+String(Math.floor(1000+Math.random()*9000));st.step=3;steps();panel();
+});
+render();
+}
+</script>
+</body>
+</html>

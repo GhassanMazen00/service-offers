@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Developer Portfolio Demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a solo developer's showroom, shown to Egyptian business owners on first contact
+   IDEA a showroom window: three finished products on display, each in its own colours, you walk up and try one
+   PICTURE three drawn devices (browser, phone, dashboard) rendering each demo, across the full width under the title
+   COLOUR pure white / deep ink night, ink, lotus blue #2b3a9b, leaf green #0f3d22, cobalt #2342d6 (each owned by its demo), tomato #e5412d accent for actions
+   TYPE Alexandria for Arabic and Latin, bold display, light body
+   LAYOUT laptop: title and actions across the top, three device windows in a row beneath; phone: title, the three stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10121a);--ink:light-dark(#14161f,#eceef5);--mute:light-dark(#5f6577,#9ea3b5);--line:light-dark(#e6e8ef,#262a36);--tint:light-dark(#f4f5f9,#181b25);--act:#e5412d;--lotus:#2b3a9b;--leaf:#0f3d22;--cobalt:#2342d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Alexandria",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,6vw,88px)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;font-weight:700}
+h1{font-size:clamp(34px,5vw,58px);max-width:18ch}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:19px;font-weight:600}
+header .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.me{display:flex;align-items:center;gap:10px;font-weight:600}
+.me i{width:36px;height:36px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700}
+.lang{margin-inline-start:auto;border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 24px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn-act{background:var(--act);color:#fff}
+.btn-act:hover{background:#cc3522}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--mute)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:36px 40px}
+.top p{color:var(--mute);font-size:18px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.show{display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:20px;align-items:stretch}
+.win{display:flex;flex-direction:column;text-decoration:none;border-radius:24px;overflow:hidden;color:#fff;transition:transform .2s}
+.win:hover{transform:translateY(-4px)}
+.win .pic{flex:1;min-height:300px;position:relative}
+.win .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.win .cap{padding:18px 22px 22px}
+.win .cap small{display:block;opacity:.75;font-size:14px}
+.win .cap b{display:block;font-size:20px;font-weight:600;margin:2px 0 10px}
+.win .cap span{display:inline-block;border-radius:99px;padding:7px 16px;background:rgba(255,255,255,.16);font-size:14px;font-weight:500}
+.w1{background:var(--lotus)}.w2{background:var(--leaf)}.w3{background:#121a3d}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:36px}
+.svc div{padding:24px 24px 8px 0;border-inline-end:1px solid var(--line);padding-inline:0 24px}
+.svc div+div{padding-inline-start:24px}
+.svc div:last-child{border:0}
+.svc p{color:var(--mute);font-size:15px;margin:8px 0 0}
+.svc ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mute);font-size:14px}
+.how{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;inset-inline-start:0;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600}
+.steps li::after{content:"";position:absolute;top:21px;inset-inline-start:54px;inset-inline-end:-12px;height:1.5px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--mute);font-size:15px;margin:8px 0 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta p{color:var(--mute);margin-top:10px;max-width:50ch}
+.contact{display:grid;gap:6px;font-size:15px}
+.contact b{font-weight:500}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-block:22px}
+@media(max-width:980px){.show{grid-template-columns:1fr 1fr}.show .win:nth-child(3){grid-column:1/-1}.svc{grid-template-columns:1fr 1fr}.svc div:nth-child(2){border:0}.svc div:nth-child(-n+2){border-bottom:1px solid var(--line);padding-bottom:24px}.svc div:nth-child(3){padding-inline-start:0}.steps{grid-template-columns:1fr 1fr}.steps li::after{display:none}}
+@media(max-width:720px){.top{grid-template-columns:1fr}.cta .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.show{grid-template-columns:1fr}.win .pic{min-height:240px}.svc{grid-template-columns:1fr}.svc div{border-inline-end:0;border-bottom:1px solid var(--line);padding:20px 0!important}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.win{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="me"><i>&lt;/&gt;</i><span data-ar="مطوّر مواقع وتطبيقات وأنظمة">Web, app &amp; systems developer</span></span><button class="lang" id="lang" type="button">English</button></div></header>
+<main>
+<section class="wrap top">
+  <div>
+    <h1 data-ar="مواقع وتطبيقات وأنظمة لشغلك، جاهزة تجربها">Websites, apps and business systems you can try first</h1>
+  </div>
+  <div>
+    <p data-ar="أنا مطوّر مستقل بشتغل مع الشركات والمحلات في مصر. افتح أي نموذج تحت وجرّبه بنفسك، وبعدين أعملك نسخة باسم شغلك ببلاش قبل ما تقرر.">I'm an independent developer working with businesses across Egypt. Open any demo below and try it yourself. Then I'll build a free version with your business name before you decide.</p>
+    <div class="acts"><a class="btn btn-act" href="#contact" data-ar="اطلب نموذج لشغلك">Request a demo for your business</a><a class="btn btn-line" href="#work" data-ar="شوف النماذج">See the demos</a></div>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <div class="show">
+    <a class="win w1" href="clinic.html"><div class="pic" id="p1"></div><div class="cap"><small data-ar="موقع + حجز أونلاين">Website with online booking</small><b data-ar="عيادة أسنان في المعادي">Dental clinic in Maadi</b><span data-ar="افتح النموذج">Open demo</span></div></a>
+    <a class="win w2" href="store-app.html"><div class="pic" id="p2"></div><div class="cap"><small data-ar="تطبيق متجر">Store app</small><b data-ar="خضار وفاكهة أونلاين">Produce delivery</b><span data-ar="افتح النموذج">Open demo</span></div></a>
+    <a class="win w3" href="erp.html"><div class="pic" id="p3"></div><div class="cap"><small data-ar="نظام ERP و POS و CRM">ERP, POS and CRM</small><b data-ar="شركة توزيع بـ 3 فروع">Distributor with 3 branches</b><span data-ar="افتح النموذج">Open demo</span></div></a>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2 data-ar="اللي بعمله">What I build</h2>
+  <div class="svc">
+    <div><h3 data-ar="مواقع">Websites</h3><p data-ar="مواقع شركات وصفحات هبوط، عربي وإنجليزي، سريعة على الموبايل.">Company sites and landing pages in Arabic and English, fast on mobile.</p><ul><li data-ar="ظهور في جوجل">Found on Google</li><li data-ar="زرار واتساب">WhatsApp button</li><li data-ar="لوحة تعديل المحتوى">Edit your own content</li></ul></div>
+    <div><h3 data-ar="حجوزات ومتاجر">Booking &amp; stores</h3><p data-ar="حجز مواعيد أونلاين ومتاجر إلكترونية بالدفع المصري.">Online appointments and online shops with Egyptian payments.</p><ul><li data-ar="كارت، فودافون كاش، إنستاباي">Card, Vodafone Cash, InstaPay</li><li data-ar="تأكيد على واتساب">WhatsApp confirmations</li><li data-ar="إدارة الطلبات">Order management</li></ul></div>
+    <div><h3 data-ar="تطبيقات موبايل">Mobile apps</h3><p data-ar="تطبيقات أندرويد وآيفون من كود واحد، مع لوحة تحكم.">Android and iPhone apps from one codebase, with an admin panel.</p><ul><li data-ar="إشعارات">Push notifications</li><li data-ar="تتبع الطلبات">Order tracking</li><li data-ar="نشر على المتاجر">Store publishing</li></ul></div>
+    <div><h3 data-ar="أنظمة إدارة">Business systems</h3><p data-ar="ERP و POS و CRM للمبيعات والمخزون والحسابات.">ERP, POS and CRM for sales, stock and accounts.</p><ul><li data-ar="فاتورة وإيصال إلكتروني">E-invoice and e-receipt ready</li><li data-ar="أكتر من فرع ومخزن">Multi-branch stock</li><li data-ar="تقارير وصلاحيات">Reports and user roles</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band how"><div class="wrap">
+  <h2 data-ar="إزاي بنشتغل">How a project runs</h2>
+  <ol class="steps">
+    <li><h3 data-ar="مكالمة ونموذج مجاني">Call and free demo</h3><p data-ar="20 دقيقة نفهم فيها شغلك، وأبعتلك نموذج باسمك.">20 minutes to understand your business, then a demo with your name on it.</p></li>
+    <li><h3 data-ar="سعر ثابت">Fixed quote</h3><p data-ar="سعر واضح ومدة تسليم مكتوبة قبل ما نبدأ.">A clear price and delivery date in writing before any work starts.</p></li>
+    <li><h3 data-ar="تنفيذ ومعاينة كل أسبوع">Build with weekly previews</h3><p data-ar="بتشوف الشغل وهو بيتعمل وتعلّق عليه.">You see the work as it's built and comment on it.</p></li>
+    <li><h3 data-ar="إطلاق ودعم">Launch and support</h3><p data-ar="رفع على السيرفر وتدريب فريقك وشهر دعم مجاني.">Go live, team training and a free month of support.</p></li>
+  </ol>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+  <div><h2 data-ar="عايز نموذج باسم شغلك؟">Want a demo with your business name?</h2><p data-ar="ابعتلي اسم شغلك ونوعه، وهبعتلك نموذج تجربه في خلال يومين، من غير أي التزام.">Send your business name and type, and I'll send you a demo to try within two days, with no commitment.</p></div>
+  <div class="contact"><a class="btn btn-act" href="https://wa.me/201005550100" data-ar="كلمني على واتساب">Message me on WhatsApp</a><span dir="ltr" style="text-align:center">0100 555 0100</span></div>
+</div></section>
+</main>
+<footer><div class="wrap" data-ar="النماذج دي لشركات غير حقيقية، معمولة لعرض الشغل. رقم التواصل تجريبي.">These demos are for fictional businesses, made to show the work. The contact number is a sample.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+let lang='ar';try{lang=localStorage.getItem('hub-lang')||'ar'}catch(e){}
+const pics={
+ p1:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect x="28" y="30" width="344" height="300" rx="14" fill="#fff"/><rect x="28" y="30" width="344" height="26" rx="14" fill="#e9ecfb"/><rect x="28" y="44" width="344" height="12" fill="#e9ecfb"/><circle cx="46" cy="43" r="4" fill="#e3a72f"/><circle cx="60" cy="43" r="4" fill="#b9a6e8"/><circle cx="74" cy="43" r="4" fill="#3f7a4a"/><rect x="28" y="56" width="344" height="140" fill="#2b3a9b"/><rect x="50" y="86" width="130" height="14" rx="7" fill="#fff"/><rect x="50" y="108" width="100" height="14" rx="7" fill="#fff"/><rect x="50" y="134" width="120" height="7" rx="3.5" fill="#9ea8e6"/><rect x="50" y="156" width="70" height="22" rx="11" fill="#e3a72f"/><circle cx="300" cy="96" r="26" fill="#e3a72f"/><g transform="translate(270 190)"><path d="M0 0C-24-30-22-70 0-96 22-70 24-30 0 0z" fill="#fff"/><path d="M0 0C-40-14-56-46-52-74-24-62-6-34 0 0z" fill="#b9a6e8"/><path d="M0 0C40-14 56-46 52-74 24-62 6-34 0 0z" fill="#b9a6e8"/></g><rect x="28" y="186" width="344" height="10" fill="#1e2a78"/><rect x="50" y="214" width="300" height="40" rx="10" fill="#fff" stroke="#dfe2f3"/><g fill="#eef0fb"><rect x="50" y="268" width="140" height="10" rx="5"/><rect x="210" y="268" width="140" height="10" rx="5"/></g></svg>`,
+ p2:`<svg viewBox="0 0 260 300" preserveAspectRatio="xMidYMid slice"><rect x="64" y="26" width="132" height="300" rx="24" fill="#0a0d0b"/><rect x="70" y="32" width="120" height="290" rx="19" fill="#f6f8f6"/><rect x="82" y="50" width="96" height="30" rx="9" fill="#0f3d22"/><rect x="88" y="58" width="50" height="5" rx="2.5" fill="#fff"/><rect x="88" y="67" width="34" height="4" rx="2" fill="#8bd17c"/><circle cx="164" cy="65" r="9" fill="#f6b42c"/>${[['#fde4df','#e5412d'],['#fff0cf','#f6b42c'],['#e3f2df','#3d8b40'],['#ffe6cf','#f7891f']].map((c,i)=>{const x=82+(i%2)*50,y=90+Math.floor(i/2)*66;return `<rect x="${x}" y="${y}" width="46" height="60" rx="9" fill="#fff"/><rect x="${x+4}" y="${y+4}" width="38" height="34" rx="7" fill="${c[0]}"/><circle cx="${x+23}" cy="${y+21}" r="11" fill="${c[1]}"/><rect x="${x+4}" y="${y+44}" width="24" height="4" rx="2" fill="#16201a"/><rect x="${x+32}" y="${y+42}" width="10" height="10" rx="3" fill="#e5412d"/>`}).join('')}<rect x="82" y="230" width="96" height="22" rx="8" fill="#e5412d"/></svg>`,
+ p3:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect x="28" y="30" width="344" height="300" rx="14" fill="#fff"/><rect x="28" y="30" width="70" height="300" rx="14" fill="#1b2554"/><rect x="40" y="48" width="18" height="18" rx="5" fill="#2342d6"/>${[0,1,2,3,4].map(i=>`<rect x="40" y="${86+i*22}" width="${i?44:46}" height="12" rx="6" fill="${i?'#33407a':'#2342d6'}"/>`).join('')}<rect x="112" y="48" width="170" height="10" rx="5" fill="#121621"/><rect x="112" y="64" width="110" height="6" rx="3" fill="#c5cad8"/>${[0,1,2,3].map(i=>`<rect x="${112+i*64}" y="82" width="58" height="36" rx="7" fill="none" stroke="#e4e7ef"/><rect x="${118+i*64}" y="98" width="${30+i*4}" height="8" rx="4" fill="#121621"/>`).join('')}<rect x="112" y="128" width="168" height="130" rx="9" fill="none" stroke="#e4e7ef"/>${[...Array(18)].map((_,i)=>{const h1=22+((i*37)%30),h2=12+((i*17)%14),h3=8+((i*11)%10);const x=120+i*8.6,b=248;return `<rect x="${x}" y="${b-h1}" width="6" height="${h1}" fill="#2342d6"/><rect x="${x}" y="${b-h1-h2}" width="6" height="${h2}" fill="#53a7ef"/><rect x="${x}" y="${b-h1-h2-h3}" width="6" height="${h3}" fill="#9a7af0"/>`}).join('')}<rect x="288" y="128" width="72" height="130" rx="9" fill="none" stroke="#e4e7ef"/>${[0,1,2,3,4].map(i=>`<rect x="296" y="${140+i*22}" width="${50-i*8}" height="7" rx="3.5" fill="#2342d6"/>`).join('')}</svg>`
+};
+function render(){
+  const d=document.documentElement;d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=lang==='ar'?el.dataset.ar:el.dataset.en});
+  $('#lang').textContent=lang==='ar'?'English':'عربي';
+}
+Object.entries(pics).forEach(([k,v])=>$('#'+k).innerHTML=v);
+$('#lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('hub-lang',lang)}catch(_){}render()});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Delta Supplies ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operations system a distribution manager opens every morning
+   IDEA the company ledger and warehouse board in one place: branches as columns, money as the headline
+   PICTURE the 30-day sales chart stacked by branch, drawn at full width under the finding
+   COLOUR white / night ground, ink, cobalt #2342d6 leading, branch tones cobalt, sky, violet; ok green, warn orange, bad red
+   TYPE IBM Plex Sans Arabic throughout, weights carry the hierarchy
+   LAYOUT laptop: dark sidebar of modules at start, workspace with finding, figures row, chart + side list; phone: module tabs on top, everything stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--panel:light-dark(#f5f6fa,#171b24);--ink:light-dark(#121621,#e8eaf2);--mute:light-dark(#5d6476,#9aa1b5);--line:light-dark(#e4e7ef,#272c38);--side:#121a3d;--side2:#1b2554;--blue:light-dark(#2342d6,#6f86ff);--c1:light-dark(#2342d6,#6f86ff);--c2:light-dark(#53a7ef,#4c9de6);--c3:light-dark(#9a7af0,#a58cf5);--ok:light-dark(#178046,#4ccb83);--warn:light-dark(#c8590f,#f29a4a);--bad:light-dark(#c42b2b,#f06a6a);--okbg:light-dark(#e3f5ea,#14301f);--warnbg:light-dark(#fdeedd,#3a2614);--badbg:light-dark(#fbe3e3,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#cfd5f5;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.co{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;padding:4px 10px 20px}
+.co i{width:34px;height:34px;border-radius:10px;background:#2342d6;display:grid;place-items:center;font-style:normal;font-weight:700}
+.co small{display:block;font-weight:400;color:#9ea8d8;font-size:12px}
+.mod{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:none;border:0;color:inherit;cursor:pointer;text-align:start;width:100%;white-space:nowrap}
+.mod svg{width:20px;height:20px;flex:none}
+.mod:hover{background:var(--side2)}
+.mod[aria-current=true]{background:#2342d6;color:#fff}
+.mod .ct{margin-inline-start:auto;background:#c8590f;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
+.foot{margin-top:auto;font-size:12px;color:#8892c4;padding:10px}
+.lang{background:transparent;border:1px solid #39447a;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:8px;width:100%}
+main{padding:24px max(3vw,16px) 48px;min-width:0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.bar .who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--c3);color:#fff;display:grid;place-items:center;font-weight:600}
+select,.inp{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+h1{font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:600;max-width:40ch}
+.sub{color:var(--mute);margin:6px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi small{color:var(--mute);font-size:13px;display:block}
+.kpi b{font-size:26px;font-weight:600;display:block;margin:2px 0;white-space:nowrap}
+.kpi span{font-size:13px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{font-size:16px;font-weight:600;margin:0 0 4px}
+.box .hint{color:var(--mute);font-size:13px;margin:0 0 10px}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+svg text{font:12px "IBM Plex Sans Arabic",sans-serif;fill:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.hb .tr{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.hb b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:500;background:var(--blue);color:#fff;white-space:nowrap}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .inp{flex:1;min-width:180px}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
+.low td{background:color-mix(in srgb,var(--warnbg) 55%,transparent)}
+/* POS */
+.pos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:start;cursor:pointer}
+.it:hover{border-color:var(--blue)}
+.it b{display:block;font-weight:500;font-size:14px;line-height:1.35}
+.it small{color:var(--mute);font-size:12px}
+.it span{display:block;margin-top:6px;font-weight:600;color:var(--blue)}
+.ticket{border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:16px;background:var(--panel)}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tl .q{display:flex;gap:4px;align-items:center}
+.tl .q button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.tot{display:grid;gap:6px;margin:12px 0;font-size:14px}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font-size:20px;font-weight:600;border-top:1px solid var(--line);padding-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.rcpt{background:#fff;color:#121621;border-radius:12px;padding:18px;font-size:13px;margin-top:10px}
+.rcpt .qr{display:grid;grid-template-columns:repeat(21,1fr);width:120px;height:120px;margin:12px auto 6px}
+.rcpt .qr i{background:#121621}
+/* CRM */
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--panel);border-radius:14px;padding:12px;min-height:200px}
+.col h3{font-size:14px;margin:0 0 2px;font-weight:600;display:flex;justify-content:space-between}
+.col .sum{color:var(--mute);font-size:13px;margin-bottom:10px}
+.deal{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.deal b{display:block;font-weight:500;font-size:14px}
+.deal .v{font-weight:600;margin:4px 0;white-space:nowrap}
+.deal .m{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:12px;gap:6px}
+.deal .mv{display:flex;gap:4px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translateX(-50%);background:#121621;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:50}
+[dir=rtl] .toast{transform:translateX(50%)}
+.note{color:var(--mute);font-size:12px;margin-top:30px}
+@media(max-width:1100px){.two,.pos{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;overflow-x:auto;padding:8px max(3vw,12px);gap:4px;scrollbar-width:none}.co{padding:0 6px 0 0}.co span{display:none}.foot{display:none}.mod{width:auto;padding:8px 12px;flex:none}.co,.lang{flex:none}.mod .lb{font-size:14px}.lang{width:auto;margin:0}.board{grid-template-columns:repeat(4,minmax(230px,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px}.kpi b{font-size:19px}table{font-size:13px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end}.stack td::before{content:attr(data-l);color:var(--mute);text-align:start}.fig{height:240px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side"></aside>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+let lang='ar';try{lang=localStorage.getItem('delta-lang')||'ar'}catch(e){}
+const L=(en,ar)=>lang==='ar'?ar:en;
+const fmt=(n,d=0)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+const egp=(n,d=0)=>L('EGP ','')+fmt(n,d)+L('',' ج.م');
+const short=n=>n>=1e6?L(`EGP ${(n/1e6).toFixed(2)}M`,`${(n/1e6).toFixed(2)} مليون ج.م`):n>=1e3?L(`EGP ${Math.round(n/1e3)}k`,`${Math.round(n/1e3)} ألف ج.م`):egp(n);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const BR=[{id:'c',en:'Cairo',ar:'القاهرة',col:'--c1',base:98000},{id:'a',en:'Alexandria',ar:'الإسكندرية',col:'--c2',base:47000},{id:'m',en:'Mansoura',ar:'المنصورة',col:'--c3',base:31000}];
+const today=new Date();today.setHours(0,0,0,0);
+const DAYS=[...Array(30)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-29+i);const f=d.getDay()===5?.45:1,g=1+i*.006;return{d,v:BR.map(b=>Math.round(b.base*f*g*(.82+rnd()*.36)))}});
+const monthTotal=DAYS.reduce((a,x)=>a+x.v.reduce((p,q)=>p+q,0),0);
+const P=[
+ ['OIL-1L','Sunflower oil 1 L, carton of 12','زيت عباد الشمس 1 لتر، كرتونة 12',1140,968,[420,38,96],60],
+ ['SUG-1K','White sugar 1 kg, bag of 10','سكر أبيض 1 كيلو، شوال 10',380,334,[860,212,140],120],
+ ['RIC-5K','Egyptian rice 5 kg','أرز مصري 5 كيلو',235,201,[640,180,22],80],
+ ['PAS-400','Pasta 400 g, carton of 20','مكرونة 400 جم، كرتونة 20',300,252,[390,140,88],60],
+ ['TEA-250','Black tea 250 g, carton of 24','شاي أسود 250 جم، كرتونة 24',1680,1420,[150,26,40],30],
+ ['DET-2.5','Laundry powder 2.5 kg','مسحوق غسيل 2.5 كيلو',285,236,[510,96,120],80],
+ ['DSH-1L','Dish soap 1 L, carton of 12','سائل أطباق 1 لتر، كرتونة 12',540,451,[300,64,18],40],
+ ['GHE-1.6','Vegetable ghee 1.6 kg','سمن نباتي 1.6 كيلو',330,281,[280,120,75],50],
+ ['TOM-24','Tomato paste, carton of 24','صلصة طماطم، كرتونة 24',720,604,[210,90,58],40],
+ ['LEN-1K','Yellow lentils 1 kg, bag of 10','عدس أصفر 1 كيلو، شوال 10',520,448,[330,22,64],50]
+].map(([sku,en,ar,price,cost,stock,re])=>({sku,en,ar,price,cost,stock,re}));
+const CUS=[['Al-Nour Supermarket','سوبر ماركت النور'],['Hyper Wadi','هايبر الوادي'],['Sama Hypermarket','سما هايبر ماركت'],['Delta Fresh Market','دلتا فريش ماركت'],['El-Sheikh Mini Market','ميني ماركت الشيخ'],['Bab El-Khalq Grocers','بقالة باب الخلق'],['Rehab Family Store','رحاب فاميلي ستور'],['Smouha Corner','ركن سموحة']];
+const INV=[...Array(14)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-Math.floor(i/2));const net=Math.round((18000+rnd()*160000)/10)*10;return{id:`INV-2026-${1196-i}`,c:i%CUS.length,b:i%3,d,net,s:i===3?'rej':i<2?'sub':'val'}});
+const DEALS=[
+ {c:'Rehab Family Store',ca:'رحاب فاميلي ستور',v:240000,o:'Hoda',oa:'هدى',st:0},{c:'Green Valley Hotels',ca:'فنادق جرين فالي',v:610000,o:'Omar',oa:'عمر',st:0},
+ {c:'Smouha Corner',ca:'ركن سموحة',v:150000,o:'Hoda',oa:'هدى',st:1},{c:'Canal Catering Co.',ca:'شركة القناة للتغذية',v:880000,o:'Youssef',oa:'يوسف',st:1},{c:'Al-Amal School Canteens',ca:'كانتين مدارس الأمل',v:195000,o:'Omar',oa:'عمر',st:1},
+ {c:'Sama Hypermarket',ca:'سما هايبر ماركت',v:1250000,o:'Youssef',oa:'يوسف',st:2},{c:'Mit Ghamr Wholesale',ca:'جملة ميت غمر',v:420000,o:'Hoda',oa:'هدى',st:2},
+ {c:'Hyper Wadi',ca:'هايبر الوادي',v:730000,o:'Omar',oa:'عمر',st:3}
+];
+const st={mod:'dash',branch:'all',q:'',low:false,cart:{'OIL-1L':5,'SUG-1K':10,'TEA-250':2},pay:'cash',cust:0,rcpt:null};
+const ICON={dash:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',pos:'<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',inv:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>',crm:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.2 2.8 3.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'};
+const lowItems=()=>P.flatMap(p=>BR.map((b,i)=>({p,b,q:p.stock[i]})).filter(x=>x.q<x.p.re));
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+function side(){
+  const mods=[['dash','Dashboard','لوحة التحكم'],['pos','Point of sale','نقطة البيع'],['inv','Inventory','المخزون',lowItems().length],['bill','E-invoices','الفواتير الإلكترونية',INV.filter(i=>i.s==='rej').length],['crm','Sales pipeline','العملاء والصفقات']];
+  $('#side').innerHTML=`<div class="co"><i>D</i><span>${L('Delta Supplies','دلتا للتوريدات')}<small>${L('Food & home goods distribution','توزيع مواد غذائية ومنظفات')}</small></span></div>${mods.map(m=>`<button class="mod" type="button" data-mod="${m[0]}" aria-current="${st.mod===m[0]}"><svg viewBox="0 0 24 24">${ICON[m[0]]}</svg><span class="lb">${L(m[1],m[2])}</span>${m[3]?`<span class="ct">${m[3]}</span>`:''}</button>`).join('')}<div class="foot">${L('Linked to the Egyptian Tax Authority e-invoice and e-receipt systems.','مربوط بمنظومة الفاتورة والإيصال الإلكتروني لمصلحة الضرائب.')}<button class="lang" id="lang" type="button">${L('عربي','English')}</button></div>`;
+}
+function topbar(title,sub,extra=''){
+  return `<div class="bar">${extra}<div class="who"><span>${L('Ahmed Samir, finance manager','أحمد سمير، المدير المالي')}</span><span class="av">${L('A','أ')}</span></div></div><h1>${title}</h1><p class="sub">${sub}</p>`;
+}
+const branchSel=()=>`<select id="branch" aria-label="Branch"><option value="all">${L('All branches','كل الفروع')}</option>${BR.map(b=>`<option value="${b.id}" ${st.branch===b.id?'selected':''}>${L(b.en,b.ar)}</option>`).join('')}</select>`;
+const M={
+ dash(){
+  const bi=BR.findIndex(b=>b.id===st.branch);
+  const tot=bi<0?monthTotal:DAYS.reduce((a,x)=>a+x.v[bi],0);
+  const prev=tot/1.142;
+  const rec=1264500,margin=18.4;const low=lowItems();const val=INV.filter(i=>i.s==='val').length;
+  const alexLow=low.filter(x=>x.b.id==='a').length;
+  const top=P.map((p,i)=>({p,v:Math.round(p.price*(140-i*9)*(1+((i*7)%5)/10))})).sort((a,b)=>b.v-a.v).slice(0,6);
+  const mx=top[0].v;
+  return topbar(L(`Sales are up 14% on last month; ${low.length} stock lines are below reorder level, ${alexLow} of them in Alexandria`,`المبيعات زادت 14% عن الشهر اللي فات، و${low.length} أصناف تحت حد الطلب، منهم ${alexLow} في إسكندرية`),L(`Last 30 days, ${bi<0?'all branches':BR[bi].en}. Updated a minute ago.`,`آخر 30 يوم، ${bi<0?'كل الفروع':BR[bi].ar}. آخر تحديث من دقيقة.`),branchSel())+
+  `<div class="kpis"><div class="kpi"><small>${L('Sales, 30 days','مبيعات 30 يوم')}</small><b>${short(tot)}</b><span class="up">▲ 14.2% ${L('vs previous','عن الفترة السابقة')}</span></div><div class="kpi"><small>${L('Customer balances due','مستحقات عند العملاء')}</small><b>${short(rec)}</b><span class="dn">${L('9 accounts overdue','9 حسابات متأخرة')}</span></div><div class="kpi"><small>${L('Gross margin','هامش الربح')}</small><b>${margin}%</b><span class="up">▲ 0.6 ${L('pts','نقطة')}</span></div><div class="kpi"><small>${L('E-invoices accepted','فواتير مقبولة')}</small><b>${val} / ${INV.length}</b><span class="${INV.some(i=>i.s==='rej')?'dn':'up'}">${INV.filter(i=>i.s==='rej').length} ${L('rejected','مرفوضة')}</span></div></div>
+  <div class="two"><div class="box"><h2>${L('Daily sales by branch','المبيعات اليومية حسب الفرع')}</h2><p class="hint">${L('Fridays dip as most customers close. Hover a day for figures.','الجمعة بتقل لأن أغلب العملاء قافلين. مرّر على أي يوم للتفاصيل.')}</p><div class="legend">${BR.map(b=>`<span><i style="background:var(${b.col})"></i>${L(b.en,b.ar)}</span>`).join('')}</div><div class="fig" id="chart"><svg id="cs"></svg></div></div>
+  <div class="box"><h2>${L('Top products this month','أعلى الأصناف مبيعًا')}</h2><p class="hint">${L('Revenue, all branches','الإيراد، كل الفروع')}</p>${top.map(t=>`<div class="hb"><span>${L(t.p.en.split(',')[0],t.p.ar.split('،')[0])}</span><span class="tr"><i style="width:${t.v/mx*100}%"></i></span><b>${short(t.v)}</b></div>`).join('')}
+  <h2 style="margin-top:22px">${L('Reorder now','محتاج طلب')}</h2><div class="scroll"><table><tbody>${low.slice(0,5).map(x=>`<tr><td>${L(x.p.en.split(',')[0],x.p.ar.split('،')[0])}</td><td>${L(x.b.en,x.b.ar)}</td><td class="n"><span class="pill ${x.q<x.p.re/2?'bad':'warn'}">${x.q} / ${x.p.re}</span></td></tr>`).join('')}</tbody></table></div></div></div>`;
+ },
+ pos(){
+  const lines=Object.entries(st.cart).map(([k,q])=>({p:P.find(p=>p.sku===k),q}));
+  const net=lines.reduce((a,l)=>a+l.p.price*l.q,0),vat=net*.14;
+  const items=P.filter(p=>!st.q||(p.en+p.ar+p.sku).toLowerCase().includes(st.q.toLowerCase()));
+  return topbar(L('Point of sale, Cairo warehouse counter','نقطة البيع، منفذ مخزن القاهرة'),L('Every sale issues an e-receipt to the Tax Authority automatically.','كل عملية بيع بتطلع إيصال إلكتروني لمصلحة الضرائب تلقائيًا.'))+
+  `<div class="pos"><div><div class="tools"><input class="inp" id="q" placeholder="${L('Search item or scan barcode','دوّر على صنف أو امسح الباركود')}" value="${st.q.replace(/"/g,'&quot;')}"></div><div class="items">${items.map(p=>`<button class="it" type="button" data-addp="${p.sku}"><b>${L(p.en,p.ar)}</b><small dir="ltr">${p.sku} · ${p.stock[0]} ${L('in stock','متاح')}</small><span>${egp(p.price)}</span></button>`).join('')||`<p class="sub">${L('No items match. Try the SKU, for example OIL-1L.','مفيش أصناف مطابقة. جرّب الكود، مثلًا OIL-1L.')}</p>`}</div></div>
+  <div class="ticket"><h2 style="font-size:16px;margin:0 0 10px">${L('Current sale','الفاتورة الحالية')}</h2><select id="cust" style="width:100%;margin-bottom:10px" aria-label="Customer">${CUS.map((c,i)=>`<option value="${i}" ${st.cust===i?'selected':''}>${L(c[0],c[1])}</option>`).join('')}</select>${lines.length?lines.map(l=>`<div class="tl"><span>${L(l.p.en.split(',')[0],l.p.ar.split('،')[0])}</span><span class="q"><button type="button" data-cq="${l.p.sku}" data-d="-1" aria-label="Less">−</button><span style="min-width:28px;text-align:center">${l.q}</span><button type="button" data-cq="${l.p.sku}" data-d="1" aria-label="More">+</button></span><span class="n" style="min-width:90px;text-align:end;white-space:nowrap">${egp(l.p.price*l.q)}</span></div>`).join(''):`<p class="sub">${L('Tap an item to add it.','اضغط على صنف لإضافته.')}</p>`}
+  <div class="tot"><div><span>${L('Net','الصافي')}</span><span>${egp(net,2)}</span></div><div><span>${L('VAT 14%','ضريبة القيمة المضافة 14%')}</span><span>${egp(vat,2)}</span></div><div class="g"><span>${L('Total','الإجمالي')}</span><span>${egp(net+vat,2)}</span></div></div>
+  <div class="seg">${[['cash','Cash','كاش'],['card','Card','كارت'],['credit','On account','آجل']].map(p=>`<button type="button" data-pay="${p[0]}" aria-pressed="${st.pay===p[0]}">${L(p[1],p[2])}</button>`).join('')}</div><button class="btn" style="width:100%;padding:12px" type="button" id="charge" ${lines.length?'':'disabled'}>${L('Charge and issue e-receipt','تحصيل وإصدار إيصال إلكتروني')}</button>${st.rcpt?rcpt():''}</div></div>`;
+ },
+ inv(){
+  const rows=P.filter(p=>!st.q||(p.en+p.ar+p.sku).toLowerCase().includes(st.q.toLowerCase())).filter(p=>!st.low||p.stock.some(q=>q<p.re));
+  return topbar(L('Stock across three warehouses','المخزون في 3 مخازن'),L(`${lowItems().length} lines below reorder level. Move stock between branches in one click.`,`${lowItems().length} أصناف تحت حد الطلب. انقل بضاعة بين الفروع بضغطة.`))+
+  `<div class="tools"><input class="inp" id="q" placeholder="${L('Search item or SKU','دوّر على صنف أو كود')}" value="${st.q.replace(/"/g,'&quot;')}"><label class="chk"><input type="checkbox" id="low" ${st.low?'checked':''}> ${L('Only below reorder level','تحت حد الطلب بس')}</label></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>${L('Item','الصنف')}</th><th>SKU</th>${BR.map(b=>`<th class="n">${L(b.en,b.ar)}</th>`).join('')}<th class="n">${L('Reorder at','حد الطلب')}</th><th class="n">${L('Stock value','قيمة المخزون')}</th><th></th></tr></thead><tbody>${rows.map(p=>{const li=p.stock.findIndex(q=>q<p.re);return `<tr class="${li>=0?'low':''}"><td data-l="${L('Item','الصنف')}">${L(p.en,p.ar)}</td><td data-l="SKU" dir="ltr">${p.sku}</td>${p.stock.map((q,i)=>`<td class="n" data-l="${L(BR[i].en,BR[i].ar)}">${q<p.re?`<span class="pill ${q<p.re/2?'bad':'warn'}">${q}</span>`:q}</td>`).join('')}<td class="n" data-l="${L('Reorder at','حد الطلب')}">${p.re}</td><td class="n" data-l="${L('Stock value','قيمة المخزون')}">${short(p.stock.reduce((a,b)=>a+b,0)*p.cost)}</td><td data-l="">${li>=0&&p.stock[0]>p.re*2?`<button class="btn sm sec" type="button" data-mv="${p.sku}" data-to="${li}">${L(`Send ${p.re} from Cairo`,`انقل ${p.re} من القاهرة`)}</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="8" class="sub">${L('Nothing below reorder level. Clear the filter to see all stock.','مفيش أصناف تحت حد الطلب. شيل الفلتر عشان تشوف كل المخزون.')}</td></tr>`}</tbody></table></div>`;
+ },
+ bill(){
+  const lab={val:['Valid','مقبولة','ok'],sub:['Submitted','تحت المراجعة','warn'],rej:['Rejected','مرفوضة','bad']};
+  return topbar(L('E-invoices sent to the Tax Authority','الفواتير الإلكترونية المرسلة للضرائب'),L('Each invoice is signed and submitted when it is issued. Fix and resubmit rejections here.','كل فاتورة بتتوقّع وتترفع وقت إصدارها. صلّح المرفوض وارفعه تاني من هنا.'))+
+  `<div class="kpis">${Object.entries(lab).map(([k,v])=>`<div class="kpi"><small>${L(v[0],v[1])}</small><b>${INV.filter(i=>i.s===k).length}</b></div>`).join('')}<div class="kpi"><small>${L('VAT collected, 7 days','ضريبة محصلة، 7 أيام')}</small><b>${short(INV.reduce((a,i)=>a+i.net*.14,0))}</b></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>${L('Invoice','الفاتورة')}</th><th>${L('Customer','العميل')}</th><th>${L('Branch','الفرع')}</th><th>${L('Date','التاريخ')}</th><th class="n">${L('Total incl. VAT','الإجمالي شامل الضريبة')}</th><th>${L('Tax Authority status','حالة الضرائب')}</th><th></th></tr></thead><tbody>${INV.map((v,i)=>`<tr><td data-l="${L('Invoice','الفاتورة')}" dir="ltr" style="white-space:nowrap">${v.id}</td><td data-l="${L('Customer','العميل')}">${L(CUS[v.c][0],CUS[v.c][1])}</td><td data-l="${L('Branch','الفرع')}">${L(BR[v.b].en,BR[v.b].ar)}</td><td data-l="${L('Date','التاريخ')}" style="white-space:nowrap">${v.d.toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short'})}</td><td class="n" data-l="${L('Total','الإجمالي')}">${egp(v.net*1.14)}</td><td data-l="${L('Status','الحالة')}"><span class="pill ${lab[v.s][2]}">${L(lab[v.s][0],lab[v.s][1])}</span>${v.s==='rej'?`<div style="font-size:12px;color:var(--bad);margin-top:4px">${L('Buyer tax ID missing','الرقم الضريبي للعميل ناقص')}</div>`:''}</td><td data-l="">${v.s==='rej'?`<button class="btn sm" type="button" data-fix="${i}">${L('Add tax ID and resubmit','أضف الرقم وارفع تاني')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+ },
+ crm(){
+  const cols=[['New lead','عميل جديد'],['Quote sent','عرض سعر'],['Negotiation','تفاوض'],['Won','تم التعاقد']];
+  const open=DEALS.filter(d=>d.st<3).reduce((a,d)=>a+d.v,0);
+  return topbar(L(`${short(open)} in open deals, Sama Hypermarket is the largest`,`${short(open)} صفقات مفتوحة، أكبرها سما هايبر ماركت`),L('Move deals forward as they progress. Won deals become customer accounts with credit limits.','حرّك الصفقة مع كل خطوة. الصفقة المكسوبة بتتحول لحساب عميل بحد ائتمان.'))+
+  `<div class="board">${cols.map((c,ci)=>{const ds=DEALS.map((d,i)=>({...d,i})).filter(d=>d.st===ci);return `<div class="col"><h3>${L(c[0],c[1])}<span style="color:var(--mute);font-weight:400">${ds.length}</span></h3><div class="sum">${short(ds.reduce((a,d)=>a+d.v,0))}</div>${ds.map(d=>`<div class="deal"><b>${L(d.c,d.ca)}</b><div class="v">${short(d.v)} ${L('/ year','/ سنويًا')}</div><div class="m"><span>${L(d.o,d.oa)}</span><span class="mv">${ci>0?`<button class="btn sm sec" type="button" data-deal="${d.i}" data-d="-1" aria-label="Move back">${L('‹','›')}</button>`:''}${ci<3?`<button class="btn sm" type="button" data-deal="${d.i}" data-d="1">${L('Next ›','التالي ‹')}</button>`:''}</span></div></div>`).join('')}</div>`}).join('')}</div>`;
+ }
+};
+function rcpt(){
+  const r=st.rcpt;let q='';let s=r.seed;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;const fin=f(0,0)||f(14,0)||f(0,14);let on;if(fin){const lx=x%14>6?x-14:x%14,ly=y>=14?y-14:y;on=lx===0||lx===6||ly===0||ly===6||(lx>=2&&lx<=4&&ly>=2&&ly<=4)}else{s=s*16807%2147483647;on=s%2===0}q+=`<i style="${on?'':'background:transparent'}"></i>`}
+  return `<div class="rcpt"><b>${L('E-receipt issued','تم إصدار الإيصال الإلكتروني')}</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span>${L(CUS[r.c][0],CUS[r.c][1])}</span><b>${egp(r.total,2)}</b></div><div class="qr">${q}</div><div dir="ltr" style="text-align:center;font-size:11px;color:#5d6476;overflow-wrap:anywhere">UUID ${r.uuid}</div><div style="text-align:center;color:#178046;margin-top:6px">${L('Accepted by the Tax Authority (sample)','مقبول من مصلحة الضرائب (تجريبي)')}</div></div>`;
+}
+function chart(){
+  const s=$('#cs');if(!s)return;const box=$('#chart');
+  const bi=BR.findIndex(b=>b.id===st.branch);const sel=bi<0?[0,1,2]:[bi];
+  const W=box.clientWidth,H=box.clientHeight,ml=lang==='ar'?8:58,mr=lang==='ar'?58:8,mt=10,mb=26;
+  const tots=DAYS.map(x=>sel.reduce((a,i)=>a+x.v[i],0));const mxv=Math.max(...tots);
+  const step=mxv>150000?50000:mxv>60000?25000:10000;const top=Math.ceil(mxv/step)*step;
+  const iw=W-ml-mr,ih=H-mt-mb,bw=iw/DAYS.length;
+  const X=i=>lang==='ar'?ml+iw-(i+1)*bw:ml+i*bw;const Y=v=>mt+ih-(v/top)*ih;
+  let g='';for(let v=0;v<=top;v+=step){g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${lang==='ar'?W-mr+8:ml-8}" y="${Y(v)+4}" text-anchor="${lang==='ar'?'start':'end'}">${v?Math.round(v/1000)+L('k',' ألف'):'0'}</text>`}
+  let bars='';DAYS.forEach((x,i)=>{let acc=0;sel.forEach(bk=>{const v=x.v[bk];bars+=`<rect x="${X(i)+bw*.14}" width="${bw*.72}" y="${Y(acc+v)}" height="${Y(acc)-Y(acc+v)}" fill="var(${BR[bk].col})" rx="1.5"/>`;acc+=v});
+    const every=W<520?7:5;if(i%every===0||i===DAYS.length-1)bars+=`<text x="${Math.min(W-mr-28,Math.max(ml+28,X(i)+bw/2))}" y="${H-8}" text-anchor="middle">${x.d.toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short'})}</text>`;
+    bars+=`<rect x="${X(i)}" width="${bw}" y="${mt}" height="${ih}" fill="transparent"><title>${x.d.toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'short',day:'numeric',month:'short'})}: ${sel.map(k=>L(BR[k].en,BR[k].ar)+' '+fmt(x.v[k])).join(', ')}</title></rect>`});
+  const best=tots.indexOf(mxv);
+  s.innerHTML=g+bars+`<text x="${X(best)+bw/2}" y="${Y(mxv)-6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${short(mxv)}</text>`;
+}
+const ro=new ResizeObserver(()=>chart());
+function draw(){
+  const d=document.documentElement;d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';
+  side();$('#main').innerHTML=M[st.mod]()+`<p class="note">${L('Sample system for a fictional distributor, showing how sales, stock, e-invoicing and CRM work together.','نظام تجريبي لشركة توزيع غير حقيقية، يوضح إزاي المبيعات والمخزون والفاتورة الإلكترونية والعملاء بيشتغلوا مع بعض.')}</p>`;
+  const c=$('#chart');if(c){ro.disconnect();ro.observe(c);chart()}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+  if(t.id==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('delta-lang',lang)}catch(_){}draw();return}
+  if(ds.mod){st.mod=ds.mod;st.q='';draw();window.scrollTo(0,0);return}
+  if(ds.addp){st.cart[ds.addp]=(st.cart[ds.addp]||0)+1;st.rcpt=null;draw();return}
+  if(ds.cq){const q=st.cart[ds.cq]+(+ds.d);if(q<=0)delete st.cart[ds.cq];else st.cart[ds.cq]=q;st.rcpt=null;draw();return}
+  if(ds.pay){st.pay=ds.pay;draw();return}
+  if(t.id==='charge'){const net=Object.entries(st.cart).reduce((a,[k,q])=>a+P.find(p=>p.sku===k).price*q,0);Object.entries(st.cart).forEach(([k,q])=>P.find(p=>p.sku===k).stock[0]-=q);const sd=Math.floor(Math.random()*1e9)+1;st.rcpt={c:st.cust,total:net*1.14,seed:sd,uuid:[...Array(4)].map(()=>Math.floor(Math.random()*0xffffffff).toString(16).padStart(8,'0')).join('-').toUpperCase()};st.cart={};draw();toast(L('E-receipt issued and stock updated.','تم إصدار الإيصال وتحديث المخزون.'));return}
+  if(ds.mv){const p=P.find(x=>x.sku===ds.mv),to=+ds.to;p.stock[0]-=p.re;p.stock[to]+=p.re;draw();toast(L(`Transfer created: ${p.re} to ${BR[to].en}.`,`تم إنشاء تحويل: ${p.re} إلى ${BR[to].ar}.`));return}
+  if(ds.fix){const v=INV[+ds.fix];v.s='sub';draw();toast(L('Resubmitted to the Tax Authority.','تم الرفع لمصلحة الضرائب.'));setTimeout(()=>{v.s='val';if(st.mod==='bill')draw();toast(L(`${v.id} accepted.`,`تم قبول ${v.id}.`))},2200);return}
+  if(ds.deal){const d=DEALS[+ds.deal];d.st=Math.max(0,Math.min(3,d.st+(+ds.d)));draw();if(d.st===3)toast(L(`${d.c} won. Customer account created.`,`تم التعاقد مع ${d.ca}. اتعمل حساب العميل.`));return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;const pos=e.target.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}});
+document.addEventListener('change',e=>{if(e.target.id==='branch'){st.branch=e.target.value;draw()}if(e.target.id==='cust'){st.cust=+e.target.value}if(e.target.id==='low'){st.low=e.target.checked;draw()}});
+draw();
+}
+</script>
+</body>
+</html>
