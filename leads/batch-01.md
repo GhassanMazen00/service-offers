@@ -1,8 +1,12 @@
 # Lead batch 01
 
-Found 2026-11-30. Contact details come from each business's own directory listing (misrconnect.com); confirm before sending. Mark picks in the CSV or reply with the numbers.
+Found 2026-11-30, re-verified the same day with the checklist in CHECKLIST.md. Contact details come from each business's own directory listing (misrconnect.com); confirm before sending. Mark picks in the CSV or reply with the numbers.
 
-## 1. Al Abed Center for Prosthetics & Orthotics (مركز العابد للأطراف الصناعية والأجهزة التعويضية)
+
+**Summary:** 5 confirmed, 2 need a quick check, 3 removed (they already have websites).
+
+## 1. Al Abed Center for Prosthetics & Orthotics (مركز العابد للأطراف الصناعية والأجهزة التعويضية)  ❌ Removed
+- **Verification:** Has a working website: elabed-egy.com (found by Arabic search). The directory only listed an old dead domain.
 - **Type / city:** Medical (prosthetics), Mansoura, Dakahlia
 - **Now:** Listed website abed4medical.com no longer exists (domain expired). Active on Facebook, Instagram, TikTok.
 - **Offer:** Booking website, EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -13,7 +17,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/6E4xsVL9qXvsXeuG7
 - **Source:** https://misrconnect.com/en/business/1013
 
-## 2. Arkan Misr International Laboratories (معامل أركان مصر الدولية)
+## 2. Arkan Misr International Laboratories (معامل أركان مصر الدولية)  ✅ Confirmed
+- **Verification:** Listed site arkanmisr-lab.com does not exist (NXDOMAIN). Extended Arabic + English search found no other site. arkanmisr.com / arkan-misr.com / arkanlabs.com belong to unrelated companies.
 - **Type / city:** Medical lab, Marsa Matrouh (+ Itay El Baroud branch)
 - **Now:** Listed website arkanmisr-lab.com no longer exists (domain expired). Facebook only.
 - **Offer:** Booking website, EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -24,7 +29,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.google.com/?q=31.3512971,27.2408697
 - **Source:** https://misrconnect.com/en/business/567
 
-## 3. Sigma Academy for Languages & Training (سيجما لتعليم اللغات والتدريب)
+## 3. Sigma Academy for Languages & Training (سيجما لتعليم اللغات والتدريب)  ✅ Confirmed
+- **Verification:** Listed site sigma-academy-eg.com does not exist (NXDOMAIN). Extended Arabic search found only directories. sigma-academy.com (UK) and sigma-eg.com (US engineering) are unrelated.
 - **Type / city:** Language centre, Nasr City, Cairo
 - **Now:** Listed website sigma-academy-eg.com no longer exists (domain expired).
 - **Offer:** Booking website, EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -33,7 +39,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Phone / WhatsApp:** 01145246354 ; 01221703372
 - **Source:** https://misrconnect.com/en/business/852
 
-## 4. AlexMoon Weddings & Events Halls (قاعات أليكس مون للأفراح والمناسبات)
+## 4. AlexMoon Weddings & Events Halls (قاعات أليكس مون للأفراح والمناسبات)  ✅ Confirmed
+- **Verification:** No working website. Extended Arabic search found only Facebook/Threads posts. alexmoon.com is an unrelated domain from 2002; alexmoon.net (registered 2023) shows only 'Coming soon', so even if it is theirs it was never launched.
 - **Type / city:** Wedding & events hall, Sidi Gaber, Alexandria
 - **Now:** No website. Facebook page only. Their own listing tells people to book 'through the website', but there isn't one.
 - **Offer:** Booking website, EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -44,7 +51,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/Stdc31qP8ZQuUToE8
 - **Source:** https://misrconnect.com/en/business/374
 
-## 5. Divine Skincare & Laser Clinic (ديفاين لعناية البشرة والليزر)
+## 5. Divine Skincare & Laser Clinic (ديفاين لعناية البشرة والليزر)  ⚠️ Check first
+- **Verification:** No own website found (divineclinic.com is a domain for sale). But Vezeeta lists a 'Clinic Divine Beauty' in Heliopolis; if it is the same clinic they already take bookings there. Ask or check before pitching booking.
 - **Type / city:** Skincare & laser clinic, Heliopolis, Cairo
 - **Now:** No website found. Facebook only.
 - **Offer:** Booking website, EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -55,7 +63,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/tsXTtSMsXbW1cvxV7
 - **Source:** https://misrconnect.com/en/business/409
 
-## 6. Kidzom International Nursery (كيدزوم إنترناشونال نرسري)
+## 6. Kidzom International Nursery (كيدزوم إنترناشونال نرسري)  ⚠️ Check first
+- **Verification:** No website found in extended Arabic search. kidzom.com exists (registered 2018) but shows a broken hosting page; could not confirm whose it is. If it is theirs, the pitch becomes 'your site is down'.
 - **Type / city:** Nursery (ages 1 to 4), Sheikh Zayed, Giza
 - **Now:** No website found. Facebook only.
 - **Offer:** Website (later: parents app), EGP 10,000 (app later 50,000) (maintenance from EGP 2,000/month, optional)
@@ -66,7 +75,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/nehpEdRZjMyatix19
 - **Source:** https://misrconnect.com/en/business/949
 
-## 7. Meow Pet Shop (مياو بت شوب)
+## 7. Meow Pet Shop (مياو بت شوب)  ✅ Confirmed
+- **Verification:** No website. meowpetshop.com is an unrelated Portuguese store. Extended Arabic search found only Facebook and directories (they do offer delivery).
 - **Type / city:** Pet shop, Dokki, Giza
 - **Now:** No website found. Facebook only.
 - **Offer:** Online store, EGP 15,000 (maintenance from EGP 5,000/month, optional)
@@ -77,7 +87,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://g.co/kgs/xuAoNAE
 - **Source:** https://misrconnect.com/en/business/135
 
-## 8. Al-Batal Maintenance Center (مركز البطل للصيانة)
+## 8. Al-Batal Maintenance Center (مركز البطل للصيانة)  ✅ Confirmed
+- **Verification:** No website. Extended Arabic search found only directory listings (infoeg, misrconnect). elbatal.com is an unrelated real estate developer.
 - **Type / city:** Home appliance repair, New Nozha, Cairo
 - **Now:** No website found. Facebook and WhatsApp only.
 - **Offer:** Booking website (later: job tracking system), EGP 15,000 (maintenance from EGP 2,000/month, optional)
@@ -88,7 +99,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/nAhNyWsiGWjVJmqx5
 - **Source:** https://misrconnect.com/en/business/1032
 
-## 9. LHWTY Motors (لهوتي موتورز)
+## 9. LHWTY Motors (لهوتي موتورز)  ❌ Removed
+- **Verification:** lhwtymotors.com was registered in April 2026 and is behind bot protection, so it is very likely their new site. Also listed on Hatla2ee.
 - **Type / city:** Luxury & sports car dealer, Kafr El Dawar, Beheira
 - **Now:** No website found. Facebook and Instagram only.
 - **Offer:** Website with car inventory (later: CRM), EGP 10,000 (maintenance from EGP 2,000/month, optional)
@@ -99,7 +111,8 @@ Found 2026-11-30. Contact details come from each business's own directory listin
 - **Maps:** https://maps.app.goo.gl/wacc8jHyn26peXAh7
 - **Source:** https://misrconnect.com/en/business/11
 
-## 10. Elcheef Factory (مصنع الشيف)
+## 10. Elcheef Factory (مصنع الشيف)  ❌ Removed
+- **Verification:** Has a website: elcheeffactory.com, and sells on Jumia and Al Morshedy Marts.
 - **Type / city:** Silicone housewares factory, El Shorouk Industrial City / Qalyubia
 - **Now:** No website found. Facebook and Instagram only.
 - **Offer:** Business system (ERP) + catalog website, EGP 60,000 (catalog site 10,000) (maintenance from EGP 10,000/month, optional)
