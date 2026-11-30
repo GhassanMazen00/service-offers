@@ -21,4 +21,4 @@ Any static host works. On Vercel: import this repo, set the root directory to `p
 
 ### Still to fill in
 
-- `index.html`: your name in the header, and your real WhatsApp number (currently the sample `0100 555 0100` / `wa.me/201005550100`).
+- Done: name, WhatsApp, email, prices and payment terms are on the hub.
