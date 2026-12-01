@@ -1,0 +1,92 @@
+SERVICES & PRICE LIST
+Ghassan Mazen - Web, App & Systems Developer
+WhatsApp: +20 111 491 7057 | Email: ghasscc@gmail.com
+
+Payment: pay 100% after delivery, only if you like it.
+Apps and business systems: 25% deposit, the rest after delivery.
+Monthly maintenance is optional.
+
+==================================================
+1. WEBSITES - from EGP 10,000 (5-7 days)
+==================================================
+- Company website ............................ factories, law firms, contractors, agencies
+- Landing page for a campaign or product ..... anyone running Facebook or Google ads
+- Catalog website (products, no checkout) .... factories, wholesalers, furniture makers
+- Restaurant site with QR menu ............... restaurants, cafes, bakeries
+- Car showroom site with stock listings ...... car dealers
+- Property listings site ..................... real estate brokers and developers
+- Nursery or school website .................. nurseries, schools, training centres
+- Rescue or redesign of an old or dead site .. businesses whose site is broken, slow or outdated
+
+==================================================
+2. BOOKING WEBSITES - from EGP 15,000 (7-14 days)
+==================================================
+- Clinic appointments ........................ dentists, dermatology, physiotherapy, any doctor
+- Salon and spa booking ...................... beauty centres, barbers, spas
+- Hall and venue date booking ................ wedding halls, event spaces
+- Court booking (padel, football) ............ sports clubs and courts
+- Class and membership booking ............... gyms, yoga, martial arts
+- Course sign-up and placement tests ......... language centres, academies
+- Home visit / lab sample booking + results .. labs, home nursing
+- Repair and technician requests ............. appliance repair, AC maintenance
+- Trips, chalets and day-use booking ......... travel agencies, resorts
+- Car rental booking ......................... rental offices
+
+==================================================
+3. ONLINE STORES - from EGP 15,000 (15-20 days)
+==================================================
+- Shop with cart and Egyptian payments ....... clothing, pet shops, cosmetics, gifts
+- Food and grocery ordering .................. bakeries, sweets, butchers, groceries
+- Wholesale ordering portal (B2B) ............ distributors, factories
+- Pharmacy ordering with prescription upload . pharmacies
+- Subscription and repeat orders ............. pet food, water, coffee
+
+==================================================
+4. MOBILE APPS (Android + iPhone) - from EGP 50,000 (30-40 days)
+==================================================
+- Store app with delivery tracking ........... shops, restaurants, supermarkets
+- Booking app ................................ clinics, salons, gyms, courts
+- Parents app (daily reports, photos, fees) .. nurseries, schools
+- Loyalty and points app ..................... cafes, restaurants, retail chains
+- Field sales app (reps take orders) ......... distributors, wholesalers
+- Technician or delivery driver app .......... maintenance companies, delivery businesses
+
+==================================================
+5. BUSINESS SYSTEMS - from EGP 60,000 (15-30 days)
+==================================================
+- ERP: stock, sales, purchasing, accounts .... distributors, factories, trading companies
+- POS with tax e-receipts .................... shops, supermarkets, pharmacies, restaurants
+- Tax e-invoicing integration ................ any company invoicing other companies
+- CRM: leads, follow-ups, sales pipeline ..... real estate, car dealers, education, insurance
+- Clinic management (patients, billing) ...... clinics and medical centres
+- Nursery / school management ................ nurseries, schools, academies
+- Gym management (memberships, check-in) ..... gyms, sports clubs
+- HR: attendance, leave, payroll ............. any business with 15+ staff
+- Restaurant system (tables, kitchen, delivery) restaurants and cafes
+- Maintenance job tracking ................... service centres
+- Property and rental management ............. landlords, compound managers
+
+==================================================
+ADD-ONS (suggested prices - confirm before quoting)
+==================================================
+- Online payments (card, Vodafone Cash, InstaPay, Fawry) ... EGP 3,000-5,000
+- WhatsApp notifications (confirmations, order updates) .... EGP 3,000-5,000
+- AI chatbot on website or WhatsApp ........................ EGP 5,000-10,000
+- Admin dashboard and reports .............................. included in systems / EGP 5,000 for websites
+- Google Business profile + local SEO ...................... EGP 2,000-3,000
+- Moving existing data from Excel .......................... EGP 2,000-5,000
+- Arabic + English version ................................. EGP 2,000-3,000
+- Domain, hosting and business email setup ................. EGP 1,500 + yearly cost
+
+==================================================
+MONTHLY MAINTENANCE (optional)
+==================================================
+- Websites and booking sites ... from EGP 2,000 / month
+- Online stores ................ from EGP 5,000 / month (recommended)
+- Apps and business systems .... from EGP 10,000 / month (recommended)
+
+==================================================
+INTERNAL NOTES (remove before sending to clients)
+==================================================
+- Full ERP with accounting: set up and customise Odoo or ERPNext instead of building from scratch.
+- Skip for now: multi-vendor marketplaces and ride/delivery platforms (too big for one person to build and support).
